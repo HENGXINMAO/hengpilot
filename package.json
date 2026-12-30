@@ -1,0 +1,15 @@
+{
+  "name": "hengpilot-desk",
+  "private": true,
+  "scripts": {
+    "build": "esbuild desk-ui.tsx --bundle --jsx=automatic --jsx-import-source=preact --target=es2020 --minify --legal-comments=inline --outfile=ui.js"
+  },
+  "dependencies": {
+    "lucide-preact": "0.544.0",
+    "preact": "10.27.2"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.11",
+    "typescript": "5.9.3"
+  }
+}

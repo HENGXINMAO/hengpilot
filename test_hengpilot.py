@@ -15,7 +15,7 @@ from starlette.testclient import TestClient
 
 from app import application
 from desk import BREAK, Conflict, Desk, calendar_bytes, select_tasks
-from pilot import Rules, ask, configured_provider, route
+from pilot import TOOLS, Rules, ask, configured_provider, route
 
 
 class Planning(unittest.TestCase):
@@ -270,7 +270,9 @@ class AgentTests(unittest.TestCase):
                 thread.join()
         self.assertEqual(len(requests), 2)
         self.assertEqual(requests[0][0], "/v1/chat/completions")
-        self.assertEqual(len(requests[0][1]["tools"]), 6)
+        self.assertEqual(
+            {t["function"]["name"] for t in requests[0][1]["tools"]}, set(TOOLS)
+        )
         self.assertEqual(requests[1][1]["messages"][-1]["tool_call_id"], "batch1")
         self.assertEqual(result.final_content, "Agenda reviewed.")
         self.assertEqual(result.tools_used, ["agenda"])

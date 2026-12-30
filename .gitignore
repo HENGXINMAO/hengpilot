@@ -10,3 +10,9 @@ __pycache__/
 .DS_Store
 .idea/
 .vscode/
+node_modules/
+*.gguf
+*.local
+mcp.json
+skills/
+
