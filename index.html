@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>HengPilot · 个人工作台</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script defer src="/ui.js"></script>
+  </head>
+  <body>
+    <svg width="0" height="0" class="symbols" aria-hidden="true">
+      <defs>
+        <symbol id="wing" viewBox="0 0 40 40">
+          <path
+            fill="currentColor"
+            stroke="none"
+            d="M3 9 20 2l17 7v8L25 12v16l-5 10-5-10V12L3 17zm0 12 9-4v7l-9 4zm34 0-9-4v7l9 4z"
+          />
+        </symbol>
+        <symbol id="sun" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="4" />
+          <path
+            d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"
+          />
+        </symbol>
+        <symbol id="spark" viewBox="0 0 24 24">
+          <path
+            d="m10 4 2.5 6.5L19 13l-6.5 2.5L10 22l-2.5-6.5L1 13l6.5-2.5ZM19 2v6m-3-3h6"
+          />
+        </symbol>
+        <symbol id="layers" viewBox="0 0 24 24">
+          <path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5" />
+        </symbol>
+        <symbol id="list" viewBox="0 0 24 24">
+          <path d="m2 6 2 2 4-5M11 6h11M2 14l2 2 4-5M11 14h11M11 21h11" />
+        </symbol>
+        <symbol id="send" viewBox="0 0 24 24">
+          <path d="M12 21V4m-8 8 8-8 8 8" />
+        </symbol>
+      </defs>
+    </svg>
+    <header>
+      <div class="brand">
+        <svg><use href="#wing" /></svg>HengPilot
+      </div>
+      <div class="mode"><i></i><span id="mode">连接中</span></div>
+      <span class="date" id="date"></span>
+    </header>
+    <main>
+      <div class="primary">
+        <section id="hero">
+          <svg viewBox="0 0 450 290" class="orb" aria-hidden="true">
+            <defs>
+              <linearGradient id="glow" x1="0" y1="0" x2=".1" y2="1">
+                <stop stop-color="#c9faae" />
+                <stop offset="1" stop-color="#2d745c" />
+              </linearGradient>
+              <pattern
+                id="grid"
+                width="20"
+                height="20"
+                patternUnits="userSpaceOnUse"
+              >
+                <path
+                  d="M0 0h20v20"
+                  stroke="#679788"
+                  stroke-width=".65"
+                  fill="none"
+                />
+              </pattern>
+            </defs>
+            <rect width="450" height="290" fill="url(#grid)" opacity=".4" />
+            <g
+              transform="translate(256 144) rotate(-24)"
+              stroke="#b3ecc6"
+              stroke-width="1"
+              fill="none"
+            >
+              <ellipse rx="177" ry="72" opacity=".5" />
+              <ellipse rx="212" ry="93" opacity=".4" stroke-dasharray="2 7" />
+              <circle r="115" opacity=".4" />
+              <circle r="92" fill="url(#glow)" stroke="none" />
+              <g id="meridians"></g>
+              <path d="M-177 0A177 72 0 0 0 177 0" stroke-width="2" />
+              <circle cx="-127" cy="50" r="7" fill="#f5bd68" stroke="none" />
+              <circle cx="177" r="4" fill="#fff" />
+            </g>
+          </svg>
+          <div class="content">
+            <div class="eyebrow">
+              <svg><use href="#sun" /></svg>FOCUS WINDOW
+            </div>
+            <h1>下一段时间，<br />留给重要的事。</h1>
+            <p id="heroNote"></p>
+          </div>
+        </section>
+        <section class="chat">
+          <div class="heading">
+            <h2>
+              <svg><use href="#spark" /></svg>个人助理
+            </h2>
+            <button class="text" id="help">指令示例</button>
+          </div>
+          <div id="log" aria-live="polite"></div>
+          <div id="drafts"></div>
+          <div id="shortcuts">
+            <button data-do="规划 90 分钟">规划 90 分钟</button
+            ><button data-do="查看任务">查看待办</button
+            ><button data-do="查找">回顾记忆</button>
+          </div>
+          <form>
+            <textarea
+              rows="2"
+              aria-label="给 HengPilot 的消息"
+              placeholder="告诉我你想完成什么，或输入「记住 …」"
+              maxlength="1000"
+              required
+            ></textarea
+            ><button class="send" aria-label="发送">
+              <svg><use href="#send" /></svg>
+            </button>
+          </form>
+          <div class="fine" id="hint"></div>
+          <div id="status" role="alert"></div>
+        </section>
+      </div>
+      <div class="rail">
+        <section id="schedule" hidden></section>
+        <section>
+          <div class="heading">
+            <h2>
+              <svg><use href="#list" /></svg>待办事项 <small id="count"></small>
+            </h2>
+            <button id="add" class="plus" aria-label="添加任务">＋</button>
+          </div>
+          <div id="tasks"></div>
+        </section>
+        <section>
+          <div class="heading">
+            <h2>
+              <svg><use href="#layers" /></svg>长期记忆
+            </h2>
+            <button id="remember" class="plus" aria-label="添加记忆">＋</button>
+          </div>
+          <div id="notes"></div>
+        </section>
+        <div class="credit">HENGPILOT &nbsp; / &nbsp; BUILT ON NANOBOT</div>
+      </div>
+    </main>
+    <dialog>
+      <div class="heading">
+        <h2>指令示例</h2>
+        <button class="plus" id="close" aria-label="关闭">×</button>
+      </div>
+      <p>
+        点选一条指令，编辑后发送。离线模式支持中英文指令，模型模式可自由提问。
+      </p>
+      <div id="examples"></div>
+      <p>
+        规划时，每两项任务之间预留 5 分钟。优先级从 P1 到 P5
+        递增。确认后从下一分钟开始计时，可下载日历文件。
+      </p>
+    </dialog>
+  </body>
+</html>
